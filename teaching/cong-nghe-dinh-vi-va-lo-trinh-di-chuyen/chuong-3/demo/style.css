@@ -1,0 +1,274 @@
+:root {
+  color-scheme: light;
+  --ink: #142d39;
+  --muted: #49616d;
+  --line: #d1dee4;
+  --paper: #eef3f5;
+  --card: #ffffff;
+  --brand: #075e64;
+  --red: #8b253a;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.55 "Source Sans 3",
+    system-ui,
+    sans-serif;
+}
+.wrap {
+  max-width: 1440px;
+  margin: auto;
+  padding-inline: clamp(16px, 4vw, 56px);
+}
+.mast {
+  background: #163341;
+  color: #fff;
+}
+.mast-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  gap: 12px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.mast a {
+  color: inherit;
+  text-decoration: none;
+}
+.intro {
+  padding: 34px 0 20px;
+}
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  margin: 0 0 6px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font:
+    700 clamp(2rem, 4.8vw, 3.4rem) / 1.1 "Source Sans 3",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin-bottom: 10px;
+}
+.intro > p:last-child {
+  color: var(--muted);
+  max-width: 72ch;
+}
+.experiment,
+.board {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.experiment {
+  padding: 15px 18px;
+}
+.fields,
+.actions,
+.status,
+.legend {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.fields {
+  gap: 12px;
+  margin-bottom: 11px;
+}
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+select,
+button {
+  font: inherit;
+  color: inherit;
+  padding: 7px 11px;
+  background: #fff;
+  border: 1px solid #a3b6bf;
+  border-radius: 7px;
+}
+button {
+  font-size: 0.86rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover:not(:disabled),
+select:hover {
+  border-color: var(--brand);
+}
+.primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #bd6415;
+  outline-offset: 3px;
+}
+.prompt {
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.status {
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0 7px;
+}
+#round {
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.78rem;
+  gap: 6px 13px;
+}
+.legend i {
+  display: inline-block;
+  width: 0.68rem;
+  height: 0.68rem;
+  border: 1px solid #0003;
+  border-radius: 2px;
+  margin-right: 4px;
+}
+.open {
+  background: #99d9ee;
+}
+.closed {
+  background: #c4d9e2;
+}
+.current {
+  background: #efb548;
+}
+.path {
+  background: #20865e;
+}
+.cost {
+  background: #e5aa9f;
+}
+.boards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.board {
+  padding: 12px;
+  min-width: 0;
+}
+.board h2 {
+  font-size: 1.32rem;
+  letter-spacing: -0.02em;
+}
+.board .sub {
+  color: var(--muted);
+  font-size: 0.83rem;
+  margin-bottom: 7px;
+}
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #9eb3be;
+  border-radius: 4px;
+  aspect-ratio: 23/13;
+}
+canvas.editing {
+  cursor: crosshair;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 9px 0 6px;
+  gap: 5px;
+}
+.metrics div {
+  padding: 5px 6px;
+  background: #f1f6f8;
+  border-radius: 5px;
+}
+.metrics dd {
+  font-size: 1.17rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+.metrics dt {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.detail {
+  font-size: 0.78rem;
+  color: var(--muted);
+  min-height: 2.6em;
+}
+.explain {
+  margin: 24px 0 32px;
+}
+.explain h2 {
+  font-size: 1.35rem;
+  margin-bottom: 7px;
+}
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  font-size: 0.9rem;
+}
+.credit {
+  font-size: 0.8rem;
+  margin-top: 14px;
+}
+a {
+  color: #075e64;
+}
+@media (max-width: 930px) {
+  .boards,
+  .notes {
+    grid-template-columns: 1fr;
+  }
+  .board {
+    max-width: 640px;
+    width: 100%;
+    margin: auto;
+  }
+}
+@media (max-width: 430px) {
+  .fields {
+    display: grid;
+  }
+  .fields select {
+    width: 100%;
+  }
+  .experiment {
+    padding: 12px;
+  }
+  .intro {
+    padding-top: 22px;
+  }
+}
