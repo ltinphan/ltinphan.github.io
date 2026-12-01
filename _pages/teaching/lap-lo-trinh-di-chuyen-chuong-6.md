@@ -22,10 +22,10 @@ Trong mô hình, A và B giữ vận tốc dọc không đổi. Hở sau đượ
 
 Mép trước xe cách vạch 18 m, yêu cầu chừa 2 m. Xe chạy 8 m/s và giảm tốc đều 3 m/s² sau khoảng trễ. Tính quãng đường xe đi trong lúc trễ, rồi cộng quãng đường từ lúc bắt đầu giảm tốc đến khi đứng yên.
 
-| Cấu hình | Quãng dừng theo mô hình | Mép trước còn cách vạch | Kết quả |
-| --- | ---: | ---: | --- |
-| Trễ 0.5 s | 14.67 m | 3.33 m | Đủ khoảng chừa 2 m |
-| Trễ 0.8 s | 17.07 m | 0.93 m | Dừng trước vạch nhưng thiếu khoảng chừa |
+| Cấu hình  | Quãng dừng theo mô hình | Mép trước còn cách vạch | Kết quả                                 |
+| --------- | ----------------------: | ----------------------: | --------------------------------------- |
+| Trễ 0.5 s |                 14.67 m |                  3.33 m | Đủ khoảng chừa 2 m                      |
+| Trễ 0.8 s |                 17.07 m |                  0.93 m | Dừng trước vạch nhưng thiếu khoảng chừa |
 
 Chạy hai lượt rồi xem phần diện tích dưới đường vận tốc. Với mức giảm tốc giữ nguyên, xe đi thêm 2.4 m trong 0.3 s trễ bổ sung. Mô hình giả định mặt đường phẳng và giảm tốc đều. Độ bám, độ dốc và độ giật cần được xét trong một bài thử khác.
 

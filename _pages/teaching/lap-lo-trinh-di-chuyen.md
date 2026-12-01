@@ -24,7 +24,7 @@ Sinh viên cần biết lập trình cơ bản, vectơ và ma trận, đạo hà
 | 3 — Tìm kiếm           | Chọn tuyến trên mạng đường bằng cách nào?       | Dùng đồ thị có hướng, chi phí cùng đơn vị và heuristic có căn cứ; hiểu kết quả tìm kiếm còn cần được chuyển thành chuyển động của xe. |
 | 4 — Tối ưu             | Tạo và thực hiện quỹ đạo thế nào?               | Kiểm ràng buộc riêng với chi phí; liên hệ đường, vận tốc, độ cong, giới hạn lái và sai số bám trong vòng phản hồi.                    |
 | 5 — Môi trường động    | Khi nào đi, chậm lại, dừng hoặc tiếp tục?       | Lập luận từ dự đoán, quyền ưu tiên và khoảng dừng; kiểm hành vi khi dữ liệu cũ, vật thể bị che hoặc dự đoán thay đổi.                 |
-| 6 — Ra quyết định     | Ghép quyết định hành vi và quỹ đạo thế nào?    | Giải thích quyết định chuyển làn và dừng trước vạch từ dữ liệu dự báo, giới hạn xe và kết quả kiểm thử.                                |
+| 6 — Ra quyết định      | Ghép quyết định hành vi và quỹ đạo thế nào?     | Giải thích quyết định chuyển làn và dừng trước vạch từ dữ liệu dự báo, giới hạn xe và kết quả kiểm thử.                               |
 
 Bản đồ định vị giúp xác định xe đang ở đâu. Lưới chiếm chỗ giúp đánh giá vùng thân xe có thể va chạm. Mạng làn đường mô tả kết nối và những chuyển hướng được phép. Ba cách biểu diễn phục vụ ba câu hỏi khác nhau; không thể chỉ thay tên rồi dùng chúng như cùng một dữ liệu.
 
