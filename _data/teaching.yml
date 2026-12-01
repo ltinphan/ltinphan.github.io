@@ -65,6 +65,14 @@ courses:
             url: /assets/teaching/hki-2026-2027/lap-lo-trinh-di-chuyen/chuong-5/occlusion-simulation.mp4
             poster: /assets/teaching/hki-2026-2027/lap-lo-trinh-di-chuyen/chuong-5/occlusion-poster.png
 
+      - number: 6
+        chapter: Lập lộ trình và ra quyết định
+        title: Chuyển làn và dừng trước vạch
+        summary: Thay vận tốc xe sau, tuổi dữ liệu và độ trễ phanh để giải thích lúc xe chờ, sang làn hoặc thiếu khoảng chừa trước vạch.
+        url: /teaching/lap-lo-trinh-di-chuyen/chuong-6/
+        demo: /teaching/lap-lo-trinh-di-chuyen/chuong-6/demo/
+        mode: Trình duyệt và video
+
   - slug: he-dieu-hanh-robot
     title: Hệ điều hành robot
     level: Đại học
