@@ -72,7 +72,18 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "post-teaching-robots-to-touch-where-manipulation-data-actually-comes-from",
+            },{id: "post-a-sample-of-one-what-career-pivots-actually-teach",
+      
+        title: "A sample of one - what career pivots actually teach",
+      
+      description: "Three robotics career moves, and the one habit that made them compound instead of reset.",
+      section: "Posts",
+      handler: () => {
+        
+          window.location.href = "/blog/2026/a-sample-of-one-why-career-pivots-teach-different-things/";
+        
+      },
+    },{id: "post-teaching-robots-to-touch-where-manipulation-data-actually-comes-from",
       
         title: "Teaching Robots to Touch: Where Manipulation Data Actually Comes From",
       
