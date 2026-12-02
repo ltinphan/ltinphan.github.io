@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Khám phá ba luồng cấp hàng và vận chuyển nội bộ bằng robot trong một kho 3D của Tin Robotics.">
+  <meta name="theme-color" content="#122b2a">
+  <title>Kho ảo 3D | Tin Robotics</title>
+  <link rel="stylesheet" href="./warehouse.css">
+  <script type="importmap">
+    {"imports":{"three":"./lib3d/three.module.min.mjs"}}
+  </script>
+  <script type="module" src="./warehouse.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="https://tinrobotics.com/"><span aria-hidden="true" class="mark"></span>Tin Robotics</a>
+      <span class="section-name">Demo tương tác</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">ROBOTICS TRONG NHÀ MÁY</p>
+        <h1>Khám phá kho ảo 3D</h1>
+      </div>
+      <p class="summary">Theo chân robot từ điểm nhận đến điểm bàn giao. Chọn một dạng hàng để xem cách gá tải, di chuyển và giao hàng.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="visual" aria-label="Mô hình kho tương tác">
+        <div id="viewport">
+          <div class="view-bar">
+            <div class="view-label"><span></span><span id="view-label">Phối cảnh 3D</span></div>
+            <div class="camera-tools" aria-label="Điều khiển góc nhìn">
+              <button id="zoom-in" type="button" aria-label="Phóng to" title="Phóng to">+</button>
+              <button id="zoom-out" type="button" aria-label="Thu nhỏ" title="Thu nhỏ">−</button>
+              <button id="view-toggle" type="button" aria-pressed="false">Mặt bằng</button>
+              <button id="view-reset" type="button" aria-label="Đặt lại góc nhìn" title="Đặt lại góc nhìn">↺</button>
+            </div>
+          </div>
+          <div id="hotspots" aria-label="Chọn khu vực trong kho"></div>
+          <p id="view-message" class="view-message" role="status">Đang mở cảnh kho…</p>
+          <div class="scene-footer">
+            <span><i class="route-swatch"></i> Tuyến đang xem</span>
+            <span class="desktop-hint">Kéo để xoay · Cuộn để thu phóng</span>
+            <span class="touch-hint">Vuốt để xoay · Chụm để thu phóng</span>
+          </div>
+        </div>
+        <div class="transport-controls">
+          <button type="button" id="play" class="primary" disabled><span aria-hidden="true">▶</span> Chạy mô phỏng</button>
+          <button type="button" id="restart" class="icon" aria-label="Về đầu lượt" title="Về đầu lượt" disabled>↺</button>
+          <div class="scrubber">
+            <label class="sr-only" for="timeline">Tiến độ mô phỏng</label>
+            <input id="timeline" type="range" min="0" max="20" step="0.05" value="0" disabled>
+            <output id="elapsed" for="timeline">00:00 / 00:20</output>
+          </div>
+          <label class="sr-only" for="speed">Tốc độ phát</label>
+          <select id="speed" aria-label="Tốc độ phát" title="Tốc độ phát">
+            <option value="0.5">0,5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Luồng hàng và các bước">
+        <h2>Chọn luồng hàng</h2>
+        <div id="cases" class="cases" role="group" aria-label="Luồng hàng"></div>
+        <article class="case-info" aria-labelledby="case-title">
+          <div class="case-meta"><span class="kind-dot"></span><span id="case-kind"></span></div>
+          <h3 id="case-title"></h3>
+          <p id="case-description"></p>
+          <ol id="steps" aria-label="Các bước vận chuyển"></ol>
+          <p id="run-status" class="sr-only" aria-live="polite"></p>
+        </article>
+      </aside>
+    </div>
+
+    <footer class="footnotes">
+      <p>Cảnh kho và thời gian chạy dùng để minh họa quy trình.</p>
+      <a href="https://tinrobotics.com/">Về Tin Robotics ↗</a>
+    </footer>
+  </main>
+  <noscript><p class="shell">Bật JavaScript để xem mô phỏng kho.</p></noscript>
+</body>
+</html>
