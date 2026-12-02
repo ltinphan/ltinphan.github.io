@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#153730">
+  <title>Kho ảo 3D | Tin Robotics</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; background: #edf4ef; color: #19362f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    #entry { min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+    .card { background: #fcfefc; border: 1px solid #d3e2d8; border-radius: 20px; padding: clamp(22px, 5vw, 37px); width: min(100%, 440px); box-shadow: 0 14px 45px #20383012; }
+    .brand { color: #326e5a; font-size: 13px; font-weight: 750; letter-spacing: .025em; }
+    h1 { margin: 6px 0 10px; font-size: clamp(30px, 7vw, 41px); line-height: 1.1; letter-spacing: -.05em; }
+    p { color: #4a655b; line-height: 1.55; margin: 0 0 19px; }
+    label { font-size: 14px; font-weight: 670; }
+    input, button { font: inherit; }
+    input { width: 100%; margin: 7px 0 11px; padding: 11px; height: 46px; border: 1px solid #b7cec2; border-radius: 9px; color: #19362f; background: white; }
+    button { background: #1b5142; color: #fff; border: 0; border-radius: 9px; padding: 10px 15px; font-weight: 690; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    input:focus-visible, button:focus-visible { outline-offset: 3px; outline: 3px solid #d79447; }
+    #status { min-height: 24px; margin: 10px 0 0; font-size: 13px; color: #8d382c; }
+    #experience { width: 100%; height: 100dvh; display: block; border: 0; }
+    #lock { position: fixed; z-index: 2; right: 12px; bottom: 12px; background: #183b32; font-size: 12px; }
+  </style>
+  <script type="module" src="./unlock.mjs"></script>
+</head>
+<body>
+  <main id="entry">
+    <section class="card" aria-labelledby="title">
+      <div class="brand">Tin Robotics</div>
+      <h1 id="title">Kho ảo 3D</h1>
+      <p>Nhập mật khẩu để mở mô phỏng kho.</p>
+      <form id="access">
+        <label for="password">Mật khẩu</label>
+        <input id="password" type="password" required maxlength="128" autocomplete="current-password">
+        <button id="submit" type="submit">Mở demo</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+      <noscript>Bật JavaScript để mở demo.</noscript>
+    </section>
+  </main>
+  <iframe id="experience" title="Kho ảo 3D Tin Robotics" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" hidden></iframe>
+  <button id="lock" type="button" hidden>Khóa lại</button>
+</body>
+</html>
