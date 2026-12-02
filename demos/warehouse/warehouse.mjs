@@ -1,5 +1,5 @@
-import { createScene } from "./scene.mjs";
-import { DURATION, phaseAt, scenarios } from "./scenarios.mjs";
+import { createScene } from "./scene.mjs?v=2";
+import { DURATION, phaseAt, scenarios } from "./scenarios.mjs?v=2";
 
 const byId = id => document.getElementById(id);
 const viewport = byId("viewport");
@@ -52,8 +52,10 @@ scenarios.forEach((scenario, index) => {
   cases.append(chip);
 
   const point = button("hotspot");
+  point.setAttribute("aria-label", scenario.label);
   child(point, "b", String(index + 1).padStart(2, "0")).setAttribute("aria-hidden", "true");
-  child(point, "span", scenario.label);
+  child(point, "span", scenario.label, "hotspot-full");
+  child(point, "span", scenario.shortLabel, "hotspot-compact");
   point.addEventListener("click", () => select(index, true));
   mapButtons.push(point);
   hotspots.append(point);

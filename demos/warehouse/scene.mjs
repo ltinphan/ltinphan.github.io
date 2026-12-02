@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "./lib3d/OrbitControls.mjs";
-import { ramp } from "./scenarios.mjs";
+import { ramp } from "./scenarios.mjs?v=2";
 
 const palette = {
   floor: 0xd1dbd7,

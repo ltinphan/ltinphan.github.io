@@ -5,6 +5,7 @@ export const scenarios = [
   {
     id: "profiles",
     label: "Bó thanh dài",
+    shortLabel: "Bó thanh",
     caption: "Cuối chuyền → khu lưu",
     kind: "Vận chuyển thanh dài",
     title: "Đưa bó Poly Wood vào kho",
@@ -22,6 +23,7 @@ export const scenarios = [
   {
     id: "coils",
     label: "Cuộn sợi",
+    shortLabel: "Cuộn sợi",
     caption: "Khu gom cuộn → kho",
     kind: "Vận chuyển cuộn",
     title: "Chuyển cuộn sợi trên khay",
@@ -39,6 +41,7 @@ export const scenarios = [
   {
     id: "cartons",
     label: "Thùng chuẩn",
+    shortLabel: "Thùng",
     caption: "Kho thùng → bàn soạn",
     kind: "Cấp thùng cho bàn soạn",
     title: "Đưa thùng đến bàn soạn",
