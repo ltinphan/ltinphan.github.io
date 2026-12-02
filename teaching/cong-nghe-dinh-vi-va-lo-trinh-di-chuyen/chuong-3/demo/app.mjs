@@ -59,17 +59,17 @@ function draw(card, frame) {
     closed = new Set(frame.closed);
   map.forEach((v, i) => {
     const [x, y] = point(i);
-    c.fillStyle = v === 0 ? "#314e5d" : v === 5 ? "#e5aa9f" : "#f9fbfc";
-    if (v && closed.has(i)) c.fillStyle = v === 5 ? "#bb9898" : "#c4d9e2";
-    if (open.has(i)) c.fillStyle = v === 5 ? "#dca282" : "#99d9ee";
-    if (i === frame.current) c.fillStyle = "#efb548";
+    c.fillStyle = v === 0 ? "#504b45" : v === 5 ? "#e5bdb2" : "#fffdf9";
+    if (v && closed.has(i)) c.fillStyle = v === 5 ? "#c7a59d" : "#d9e2e5";
+    if (open.has(i)) c.fillStyle = v === 5 ? "#d1aa86" : "#a9c9db";
+    if (i === frame.current) c.fillStyle = "#dbb66b";
     c.fillRect(x * cell, y * cell, cell, cell);
-    c.strokeStyle = "#26445325";
+    c.strokeStyle = "#433b2d2b";
     c.lineWidth = 1;
     c.strokeRect(x * cell + 0.5, y * cell + 0.5, cell, cell);
     if (v === 5) {
       c.fillStyle = "#782d30";
-      c.font = "600 16px system-ui";
+      c.font = "bold 17px Georgia";
       c.textAlign = "right";
       c.textBaseline = "top";
       c.fillText("5", (x + 1) * cell - 5, y * cell + 3);
@@ -82,7 +82,7 @@ function draw(card, frame) {
       if (j) c.lineTo(x, y);
       else c.moveTo(x, y);
     });
-    c.strokeStyle = "#20865e";
+    c.strokeStyle = "#3f624a";
     c.lineWidth = 9;
     c.lineJoin = c.lineCap = "round";
     c.stroke();
@@ -92,12 +92,12 @@ function draw(card, frame) {
     [goal, "G"],
   ]) {
     const [x, y] = point(i).map((v) => (v + 0.5) * cell);
-    c.fillStyle = i === start ? "#084d55" : "#8b253a";
+    c.fillStyle = i === start ? "#304843" : "#711e2d";
     c.beginPath();
     c.arc(x, y, 15, 0, 2 * Math.PI);
     c.fill();
     c.fillStyle = "#fff";
-    c.font = "bold 21px system-ui";
+    c.font = "bold 22px Georgia";
     c.textAlign = "center";
     c.textBaseline = "middle";
     c.fillText(char, x, y + 0.5);
