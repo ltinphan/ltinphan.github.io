@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Physical AI — Semi-Humanoid Work
-description: Semi-humanoid robot picking and carrying cartons in a warehouse — demonstrated in simulation; also working on locomotion and navigation for legged robots — at Next Robotics
+description: at Next Robotics
 img: assets/img/physical-ai-poster.jpg
 importance: 1
 category: work
