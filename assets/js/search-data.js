@@ -181,6 +181,11 @@ ninja.data = [{
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/announcement_vietnamtoday2026/";
+            },},{id: "projects-physical-ai-semi-humanoid-work",
+          title: 'Physical AI — Semi-Humanoid Work',
+          description: "Semi-humanoid robot picking and carrying cartons in a warehouse — demonstrated in simulation; also working on locomotion and navigation for legged robots",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/10_project/";
             },},{id: "projects-running-quadruped-robot",
           title: 'Running Quadruped Robot',
           description: "High-speed Quadruped with Articulated Spine",
