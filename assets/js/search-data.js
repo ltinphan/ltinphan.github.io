@@ -183,7 +183,7 @@ ninja.data = [{
               window.location.href = "/news/announcement_vietnamtoday2026/";
             },},{id: "projects-physical-ai-semi-humanoid-work",
           title: 'Physical AI — Semi-Humanoid Work',
-          description: "Semi-humanoid robot picking and carrying cartons in a warehouse — demonstrated in simulation; also working on locomotion and navigation for legged robots — at Next Robotics",
+          description: "at Next Robotics",
           section: "Projects",handler: () => {
               window.location.href = "/projects/10_project/";
             },},{id: "projects-running-quadruped-robot",
