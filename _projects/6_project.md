@@ -3,7 +3,7 @@ layout: page
 title: Autonomous Mobile Robot (AMR) for warehouses and manufacturing zones
 description: at NextG - FPT Software
 img: assets/img/nextg_amr.png
-importance: 1
+importance: 4
 category: work
 related_publications: false
 giscus_comments: false

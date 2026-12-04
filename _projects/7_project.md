@@ -3,7 +3,7 @@ layout: page
 title: The Fleet Management System for autonomous mobile robots
 description: at Next Robotics - FPT Software (NextG) spin-off
 img: assets/img/nextamr_fleet.png
-importance: 1
+importance: 2
 category: work
 related_publications: false
 giscus_comments: false

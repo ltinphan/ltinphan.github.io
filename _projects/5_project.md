@@ -3,7 +3,7 @@ layout: page
 title: Autonomous Parking Feature
 description: at NextG - FPT Software
 img: assets/img/nextg_remoteparking.png
-importance: 1
+importance: 3
 category: work
 related_publications: false
 giscus_comments: false

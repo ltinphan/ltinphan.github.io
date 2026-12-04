@@ -3,7 +3,7 @@ layout: page
 title: Autonomous Driving Car
 description: at VinAI
 img: assets/img/vinai_autopilot.jpeg
-importance: 1
+importance: 5
 category: work
 related_publications: true
 giscus_comments: true
