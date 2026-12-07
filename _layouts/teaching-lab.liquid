@@ -29,6 +29,7 @@ layout: page
       <figure class="teaching-video">
         <video
           controls
+          controlslist="nodownload"
           preload="none"
           playsinline
           aria-label="{{ video.title | escape }}"
@@ -37,7 +38,7 @@ layout: page
           {% endif %}
         >
           <source src="{{ video.url | relative_url }}" type="video/mp4">
-          Trình duyệt không phát được video. <a href="{{ video.url | relative_url }}">Tải video MP4</a>.
+          Trình duyệt không phát được video.
         </video>
         <figcaption>{{ video.title }}</figcaption>
       </figure>

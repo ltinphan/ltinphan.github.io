@@ -12,7 +12,7 @@ lang: vi
 
 1. Trong mô hình xe đạp, giữ cùng vận tốc và góc lái; so Euler với bước 0,2 s và 0,02 s với nghiệm giải tích.
 2. Với vận tốc 5 m/s và độ lớn gia tốc hãm 2 m/s², đổi riêng độ trễ từ 0,2 s lên 0,8 s. Đối chiếu tổng quãng đường 7,25 m và 10,25 m.
-3. Lưu kết quả JSON, nêu đại lượng đã giữ cố định và giới hạn khi chuyển kết luận sang xe thật.
+3. Ghi lại kết quả trên màn hình. Nêu đại lượng em giữ cố định và giới hạn khi áp dụng kết luận cho xe thật.
 
 ## Báo cáo kết quả
 

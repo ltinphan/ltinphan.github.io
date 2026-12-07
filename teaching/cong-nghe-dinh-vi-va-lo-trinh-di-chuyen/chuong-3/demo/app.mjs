@@ -124,7 +124,6 @@ function render() {
   byId("prompt").textContent =
     edit.value === "none" ? hints[scenario.value] : "Bấm vào ô trên bất kỳ bản đồ nào. Cả ba thuật toán sẽ chạy lại trên bản đồ đã sửa.";
   byId("step").disabled = byId("finish").disabled = current === last;
-  byId("csv").disabled = current !== last;
 }
 function pause() {
   if (timer !== null) clearInterval(timer);
@@ -165,20 +164,4 @@ byId("play").addEventListener("click", () => {
   byId("play").textContent = "Tạm dừng";
   timer = setInterval(() => advance(1), 65);
 });
-byId("csv").addEventListener("click", () => {
-  const rows = [
-    "scenario,algorithm,status,steps,path_cost,examined_cells",
-    ...runs.map((r, i) => {
-      const f = r.at(-1);
-      return [scenario.value, algorithms[i], f.status, f.steps ?? "", f.cost ?? "", f.closed.length].join(",");
-    }),
-  ];
-  const url = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv;charset=utf-8" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "so-sanh-thuat-toan-chuong-3.csv";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
-
 rebuild();

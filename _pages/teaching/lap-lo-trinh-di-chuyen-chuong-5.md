@@ -44,7 +44,7 @@ Cận được chọn trước khi xe tới trạng thái lộ vùng. Không th�
 
 Kéo thanh thời gian để xem từng mốc. Hoạt hình hiển thị trạng thái gần nhất trong chuỗi 0,05 s, còn bộ kiểm tiếp xúc dùng nghiệm chạm biên trên từng đoạn gia tốc không đổi. **Tiếp xúc cũng tính là va chạm.** Khoảng hở nhỏ nhất được thống kê riêng trên mẫu 1 ms; không gọi nó là cực tiểu liên tục đã chứng nhận.
 
-Nút **Lưu JSON** giữ cấu hình, kết quả và trạng thái. **Lưu CSV** giữ trạng thái theo thời gian. Ba video dự phòng được ghép từ ảnh chụp trực tiếp canvas theo từng mốc mô hình, giữ khung kết thúc. Dấu giờ trong canvas là thời gian mô hình; thời gian phát có thể khác.
+Ba video dự phòng được ghép từ ảnh chụp trực tiếp canvas theo từng mốc mô hình, giữ khung kết thúc. Dấu giờ trong canvas là thời gian mô hình; thời gian phát có thể khác.
 
 ## Video nguồn về ô tô tự hành
 
@@ -68,15 +68,15 @@ Bài Waymo còn kể một sự kiện khác có người đi xe đạp ngã. Ng
 
 ## Báo cáo cần nộp
 
-Với mỗi phần, nộp cấu hình gốc và ít nhất hai biến thể có chủ đích, dữ liệu JSON/CSV, hình giải thích và nhận xét. Giữ ít nhất một trường hợp không đạt. Báo riêng tiếp xúc, hoàn thành và chỉ số phù hợp; với vùng khuất chỉ dùng điều kiện dừng đang được mô hình hóa.
+Với mỗi phần, nộp cấu hình gốc và ít nhất hai biến thể có chủ đích, bảng số liệu đọc từ mô phỏng, hình giải thích và nhận xét. Giữ ít nhất một trường hợp không đạt. Báo riêng tiếp xúc, hoàn thành và chỉ số phù hợp; với vùng khuất chỉ dùng điều kiện dừng đang được mô hình hóa.
 
 Phần mở rộng có thể thêm người dừng hoặc quay lại, hoặc vật cản động cho đường Dubins / RRT\*. Ghi rõ phần nào đã triển khai và chạy, phần nào mới là thiết kế. RRT\*–FND trong đề cương cần xác định đúng tài liệu biến thể trước khi hiện thực; không tự định nghĩa tên viết tắt.
 
 ## Tài liệu và phạm vi
 
-[LaValle, Chương 7: bài toán có thời gian và nhiều robot](https://lavalle.pl/planning/ch7.pdf) · [Sharon và cộng sự, CBS](https://mapf.info/index.php/Main.AFeln15a) · [Trang tác giả ORCA](https://gamma.cs.unc.edu/ORCA/).
+[LaValle, Chương 7: bài toán có thời gian và nhiều robot](https://lavalle.pl/planning/node310.html) · [Sharon và cộng sự, CBS](https://mapf.info/index.php/Main.AFeln15a) · [Trang tác giả ORCA](https://gamma.cs.unc.edu/ORCA/).
 
-Các mô phỏng đã được đối chiếu với các phép tính mẫu và 56 cấu hình kiểm số. Mô hình tuyến thẳng, hướng cố định và gia tốc hằng theo đoạn chưa có lốp, độ dốc, cơ cấu phanh hoặc giới hạn jerk đầy đủ. Chưa là một planner giao thông hoàn chỉnh, triển khai ROS 2 hay kiểm chứng xe thật. [Nguồn hình và video](/assets/teaching/hki-2026-2027/lap-lo-trinh-di-chuyen/chuong-5/MEDIA-SOURCES.md).
+Các mô phỏng đã được đối chiếu với các phép tính mẫu và 56 cấu hình kiểm số. Mô hình tuyến thẳng, hướng cố định và gia tốc hằng theo đoạn chưa có lốp, độ dốc, cơ cấu phanh hoặc giới hạn jerk đầy đủ. Chưa là một planner giao thông hoàn chỉnh, triển khai ROS 2 hay kiểm chứng xe thật.
 
 ## Chọn hành vi bằng trạng thái và điều kiện chuyển
 

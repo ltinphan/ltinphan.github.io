@@ -31,7 +31,7 @@ Ví dụ xe đạp dùng tâm trục sau, chiều dài cơ sở 2,8 m, 30 khoả
 
 ## Báo cáo kết quả
 
-Lưu JSON/CSV bằng nút trong demo. Mỗi phép thử cần có cấu hình, giả định, kết quả trước và sau khi đổi một yếu tố, cùng giải thích dựa trên mô hình. Giữ cả lần bị loại hoặc dừng sớm. RMSE luôn phải đi kèm số mốc trạng thái và thời lượng đã chạy; không so lần dừng ở 2,2 s như thể đã hoàn tất 8 s.
+Ghi lại cấu hình, giả định và số liệu hiển thị trong demo. Mỗi lần chỉ đổi một yếu tố để so sánh kết quả và giải thích sự khác biệt dựa trên mô hình. Giữ cả lần bị loại hoặc dừng sớm. RMSE luôn phải đi kèm số mốc trạng thái và thời lượng đã chạy; không so lần dừng ở 2,2 s như thể đã hoàn tất 8 s.
 
 Giải thích ba điều: vì sao phạt hữu hạn có thể vượt giới hạn; vì sao kiểm nút chưa đủ để nhận quỹ đạo; và vì sao MPC chỉ áp lệnh đầu rồi giải lại từ trạng thái mới.
 
@@ -61,7 +61,7 @@ Trong video MPCC, hãy quan sát xe và đường đua. [Repo của Alex Liniger
 
 [Nguồn video: AMZFormulaStudent](https://www.youtube.com/watch?v=X_9zMuQ9sNw). Theo chú thích của nhóm, cảnh quay bên ngoài thuộc ©FSG media team, ảnh thumbnail ©FSG Schulte. Giữ video nhúng tại kênh gốc.
 
-Các video xe thật là thí nghiệm của nhóm tác giả. Chúng chưa kiểm chứng phần cứng cho demo của lớp. [Nguồn tư liệu và thay đổi định dạng](/assets/teaching/hki-2026-2027/lap-lo-trinh-di-chuyen/chuong-4/MEDIA-SOURCES.md) · [Giấy phép MPCC](/assets/teaching/hki-2026-2027/lap-lo-trinh-di-chuyen/chuong-4/MPCC-LICENSE.txt).
+Các video xe thật là thí nghiệm của nhóm tác giả. Chúng chưa kiểm chứng phần cứng cho demo của lớp. Video mô phỏng MPCC do Alex Liniger và Phòng thí nghiệm Điều khiển tự động ETH công bố, được chuyển từ GIF sang MP4. [Dự án MPCC](https://github.com/alexliniger/MPCC) dùng giấy phép [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 ## Ảnh chụp trực tiếp từ demo
 
@@ -92,7 +92,7 @@ Với đường tròn này, gia tốc ngang danh định ở 8 m/s là 3,2 m/s²
 - [MIT Underactuated Robotics — Trajectory Optimization](https://underactuated.mit.edu/trajopt.html)
 - [Tài liệu CasADi](https://web.casadi.org/docs/)
 - [Tài liệu IPOPT](https://coin-or.github.io/Ipopt/)
-- [Rawlings, Mayne và Diehl — Model Predictive Control](https://sites.engineering.ucsb.edu/~jbraw/mpc/MPC-book-2nd-edition-5th-printing.pdf)
+- [Rawlings, Mayne và Diehl — Model Predictive Control](https://sites.engineering.ucsb.edu/~jbraw/mpc/)
 
 ### Tài liệu đọc thêm
 

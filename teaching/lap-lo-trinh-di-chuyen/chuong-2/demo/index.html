@@ -248,7 +248,7 @@
         </p>
       </div>
       <div class="toolbar">
-        <button id="batch">Chạy seed 1–20</button><button id="download">Tải kết quả hiện tại</button><button id="csv">Tải bảng 20 seed</button>
+        <button id="batch">Chạy seed 1–20</button>
       </div>
       <div id="bench"></div>
       <p class="small">
@@ -314,8 +314,7 @@
   </main>
   <footer class="small">
     Mô hình giảng dạy và dữ liệu thực nghiệm của bài giảng. Thời gian hiển thị được đo trong trình duyệt đang chạy, không phải hiệu năng của robot hay
-    ROS 2. Nguồn khái niệm: <a href="https://lavalle.pl/planning/ch5.pdf">LaValle, Planning Algorithms, Chương 5</a>. Các tệp trong gói không cần kết
-    nối mạng để hoạt động.
+    ROS 2. Nguồn khái niệm: <a href="https://lavalle.pl/planning/node181.html">LaValle, Planning Algorithms, Chương 5</a>.
   </footer>
   <script>
     const MODEL = { width: 20, height: 12, start: { x: 2, y: 6 }, goal: { x: 18, y: 6 }, radius: 0.45, margin: 0.15 };
@@ -836,34 +835,6 @@
       $("bench").textContent = "";
       run();
     };
-    function save(name, text, type) {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([text], { type }));
-      a.download = name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }
-    $("download").onclick = () =>
-      save(
-        "ket-qua-chuong-2.json",
-        JSON.stringify(
-          {
-            algorithm: $("algo").value,
-            params,
-            success: result.success,
-            length: result.length,
-            nodes: result.nodes.length,
-            edges: result.edges.length,
-            attempts: result.attempts,
-            elapsedMs: ms,
-            path: result.path,
-            scope: "2D static disk model, straight segments; no robot hardware validation",
-          },
-          null,
-          2
-        ),
-        "application/json"
-      );
     $("batch").onclick = async () => {
       try {
         let p = config();
@@ -906,18 +877,6 @@
       } finally {
         $("batch").disabled = false;
       }
-    };
-    $("csv").onclick = () => {
-      if (!trials.length) {
-        $("status").textContent = "Hãy chạy seed 1–20 trước khi tải bảng.";
-        return;
-      }
-      save(
-        "chuong-2-20-seed.csv",
-        "seed,success,length_m,elapsed_ms,nodes,edges\n" +
-          trials.map((t) => [t.seed, t.success, t.length ?? "", t.ms, t.nodes, t.edges].join(",")).join("\n"),
-        "text/csv"
-      );
     };
     run();
   </script>

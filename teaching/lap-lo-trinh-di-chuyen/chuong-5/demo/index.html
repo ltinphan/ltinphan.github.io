@@ -53,7 +53,7 @@
         margin-bottom: 20px;
       }
       button,
-      .download {
+      .lesson-link {
         font: inherit;
         font-weight: 600;
         border: 1px solid var(--line);
@@ -65,7 +65,7 @@
         text-decoration: none;
       }
       button:hover,
-      .download:hover {
+      .lesson-link:hover {
         background: #e8f2fa;
       }
       button[aria-selected="true"] {
@@ -163,7 +163,7 @@
         padding: 2px 5px;
         border-radius: 3px;
       }
-      .export {
+      .reset-row {
         margin-top: 16px;
       }
       #recorded[hidden] {
@@ -238,19 +238,19 @@
               cấu phanh hoặc độ êm đầy đủ.
             </p>
           </details>
-          <div class="row export"><button id="json">Lưu JSON</button><button id="csv">Lưu CSV</button><button id="reset">Cấu hình gốc</button></div>
+          <div class="row reset-row"><button id="reset">Cấu hình gốc</button></div>
         </section>
         <section class="panel canvas-wrap">
           <canvas id="scene" width="1440" height="1080" aria-label="Hình chiếu bằng của mô phỏng ô tô, lịch thời gian và vận tốc"></canvas>
           <div class="playbar">
             <div class="row">
               <button id="play" class="primary">Phát mô phỏng</button
-              ><a class="download" href="/teaching/lap-lo-trinh-di-chuyen/chuong-5/">Xem video dự phòng</a><span id="timeText"></span>
+              ><a class="lesson-link" href="/teaching/lap-lo-trinh-di-chuyen/chuong-5/">Xem video dự phòng</a><span id="timeText"></span>
             </div>
             <label for="time">Thời điểm trong mô hình</label><input id="time" type="range" min="0" max="12.2" step="0.01" value="0" />
             <p class="hint">
-              Kéo thanh để kiểm từng mốc. Phát ở tốc độ 2×; dữ liệu JSON/CSV giữ thời gian mô hình gốc. Video dự phòng trên Teaching giữ dấu giờ của
-              mô hình.
+              Kéo thanh để kiểm từng mốc. Mô phỏng phát ở tốc độ 2×. Thanh thời gian hiển thị thời gian của mô hình. Video dự phòng trên Teaching giữ
+              dấu giờ của mô hình.
             </p>
           </div>
         </section>
@@ -493,13 +493,7 @@
         current = null,
         t = 0,
         playing = false,
-        last = 0,
-        recording = false,
-        rec = null,
-        recordParts = [],
-        recordBlob = null,
-        recordUrl = null,
-        recordTrack = null;
+        last = 0;
       const C = { blue: "#045ea7", gold: "#9a7500", red: "#95001a", gray: "#718698", green: "#23785a", ink: "#192f45" };
       const f = (x, n = 3) => Number(x).toLocaleString("vi-VN", { maximumFractionDigits: n, minimumFractionDigits: n });
       const field = (id, label, values, value) =>
@@ -574,7 +568,6 @@
         calculate();
       }
       function calculate() {
-        if (recording) return;
         playing = false;
         $("#play").textContent = "Phát mô phỏng";
         const o = {};
@@ -829,34 +822,27 @@
         );
         $("#timeText").textContent = f(t, 2) + " / " + f(r.T, 2) + " s";
         $("#time").value = t;
-        if (recording && recordTrack?.requestFrame) recordTrack.requestFrame();
       }
       function tick(now) {
         if (playing) {
-          if (last) t = Math.min(current.T, t + (recording ? 1 / 30 : (Math.min(now - last, 100) / 1000) * 2));
+          if (last) t = Math.min(current.T, t + (Math.min(now - last, 100) / 1000) * 2);
           last = now;
           draw();
           if (t >= current.T) {
             playing = false;
             $("#play").textContent = "Phát lại mô phỏng";
-            if (recording && rec?.state === "recording")
-              setTimeout(() => {
-                if (rec.state === "recording") rec.stop();
-              }, 700);
           }
         } else last = 0;
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
       $("#play").addEventListener("click", () => {
-        if (recording) return;
         if (t >= current.T) t = 0;
         playing = !playing;
         last = 0;
         $("#play").textContent = playing ? "Tạm dừng" : "Phát mô phỏng";
       });
       $("#time").addEventListener("input", () => {
-        if (recording) return;
         playing = false;
         t = Number($("#time").value);
         $("#play").textContent = "Phát mô phỏng";
@@ -864,31 +850,10 @@
       });
       for (const b of document.querySelectorAll("[data-scene]"))
         b.addEventListener("click", () => {
-          if (recording) return;
           scene = b.dataset.scene;
           setup();
         });
-      $("#reset").addEventListener("click", () => {
-        if (!recording) setup();
-      });
-      function saveBlob(blob, name) {
-        const u = URL.createObjectURL(blob),
-          a = document.createElement("a");
-        a.href = u;
-        a.download = name;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(u), 10000);
-      }
-      $("#json").addEventListener("click", () =>
-        saveBlob(new Blob([JSON.stringify(current, null, 2)], { type: "application/json" }), "chuong5-" + scene + ".json")
-      );
-      $("#csv").addEventListener("click", () => {
-        const head = "t_s,Ax_m,Ay_m,Avx_mps,Avy_mps,Bx_m,By_m,Bvx_mps,Bvy_mps\n";
-        const body = current.frames
-          .map((z) => [z.t, z.A.x, z.A.y, z.A.vx, z.A.vy, z.B?.x ?? "", z.B?.y ?? "", z.B?.vx ?? "", z.B?.vy ?? ""].join(","))
-          .join("\n");
-        saveBlob(new Blob([head + body], { type: "text/csv" }), "chuong5-" + scene + ".csv");
-      });
+      $("#reset").addEventListener("click", setup);
       setup();
     </script>
   </body>

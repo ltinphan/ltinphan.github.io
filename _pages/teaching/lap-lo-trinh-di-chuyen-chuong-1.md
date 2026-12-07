@@ -12,7 +12,7 @@ lang: vi
 
 1. Chạy cấu hình gốc. Ghi độ dài, khoảng hở và bán kính quay nhỏ nhất của ba đường.
 2. Tăng bán kính quay yêu cầu từ 3 m lên 8 m, rồi đưa về cấu hình gốc và tăng riêng biên lên 0,50 m. Giải thích vì sao một đường đổi kết luận.
-3. Tải số liệu JSON và lưu cấu hình cùng kết quả. Phân biệt đường ngắn, đường không va chạm và đường thỏa các điều kiện đang xét.
+3. Ghi lại cấu hình và số liệu hiển thị trong mô phỏng. Phân biệt đường ngắn, đường không va chạm và đường thỏa các điều kiện đang xét.
 
 ## Báo cáo kết quả
 

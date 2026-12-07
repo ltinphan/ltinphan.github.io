@@ -350,7 +350,6 @@
         </div>
       </div>
       <div id="grid-table"></div>
-      <button id="grid-csv">Tải bảng so sánh CSV</button>
     </section>
     <section id="section-risk" hidden>
       <h2>Thay đổi mức đánh đổi với rủi ro</h2>
@@ -442,7 +441,6 @@
         </div>
       </div>
       <div id="tree-table"></div>
-      <button id="tree-csv">Tải kết quả 20 seed CSV</button>
     </section>
     <section id="section-bit" hidden>
       <h2>Ưu tiên cạnh trong một batch minh họa</h2>
@@ -1022,11 +1020,9 @@
     let gridResult = null,
       gridIndex = 0,
       gridTimer = null,
-      gridRows = [],
       treeResult = null,
       treeIndex = 0,
       treeTimer = null,
-      treeRows = [],
       bitIndex = 0;
     function stopGrid() {
       clearInterval(gridTimer);
@@ -1167,7 +1163,6 @@
       (id) =>
         ($(id).onchange = () => {
           gridResult = null;
-          gridRows = [];
           $("grid-table").innerHTML = "";
           stopGrid();
           $("grid-result").textContent = "Cấu hình đã đổi. Bấm chạy hoặc bắt đầu từng bước.";
@@ -1184,7 +1179,7 @@
     }
     $("grid-compare").onclick = () => {
       const s = gridSettings();
-      gridRows = [
+      const gridRows = [
         ["Dijkstra", "dijkstra", 1],
         ["A*", "astar", 1],
         ["Weighted A*", "astar", 3],
@@ -1197,21 +1192,6 @@
         ["Cách ưu tiên", "Chi phí (m)", "Lượt mở rộng", "Trạng thái"],
         gridRows.map((r) => [r.name, fmt(r.cost), r.expanded, r.success ? "Có đường" : "Chưa có đường"])
       );
-    };
-    function downloadCSV(name, rows) {
-      const csv = rows.map((r) => r.map((v) => '"' + String(v ?? "").replaceAll('"', '""') + '"').join(",")).join("\n"),
-        a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
-      a.download = name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }
-    $("grid-csv").onclick = () => {
-      if (!gridRows.length) $("grid-compare").click();
-      downloadCSV("So_sanh_tim_kiem_luoi.csv", [
-        ["algorithm", "cost_m", "expanded", "success"],
-        ...gridRows.map((r) => [r.name, r.cost, r.expanded, r.success]),
-      ]);
     };
     function runRisk() {
       const d = solveGrid({ scene: "risk", neighbors: 4, heuristic: "manhattan", riskWeight: Number($("risk-lambda").value) }),
@@ -1346,7 +1326,6 @@
       (id) =>
         ($(id).onchange = () => {
           treeResult = null;
-          treeRows = [];
           $("tree-table").innerHTML = "";
           stopTree();
           $("tree-result").textContent = "Cấu hình đã đổi. Bấm chạy để tạo kết quả mới.";
@@ -1357,21 +1336,17 @@
       const s = treeSettings(),
         controls = ["tree-alg", "tree-scene", "tree-seed", "tree-budget", "tree-batch"];
       controls.forEach((id) => ($(id).disabled = true));
-      treeRows = [];
+      const treeRows = [];
       try {
         for (let seed = 1; seed <= 20; seed++) {
           const r = samplingTree({ ...s, seed, trace: false });
           if (!validateTree(r)) throw Error("Bất nhất cấu trúc cây");
           treeRows.push({
-            algorithm: r.algorithm,
-            scene: s.scene,
-            budget: s.budget,
             seed,
             success: r.success,
             length: r.length,
             checks: r.checks,
             rewires: r.rewires.length,
-            first: r.first,
           });
           $("tree-table").textContent = "Đang chạy seed " + seed + " / 20...";
           await new Promise((resolve) => setTimeout(resolve, 0));
@@ -1402,16 +1377,6 @@
       } finally {
         controls.forEach((id) => ($(id).disabled = false));
       }
-    };
-    $("tree-csv").onclick = () => {
-      if (!treeRows.length) {
-        $("tree-table").textContent = "Hãy bấm Chạy seed 1–20 trước khi tải bảng.";
-        return;
-      }
-      downloadCSV("Ket_qua_20_seed.csv", [
-        ["algorithm", "scene", "budget", "seed", "success", "length_m", "checks", "rewires", "first_iteration"],
-        ...treeRows.map((r) => [r.algorithm, r.scene, r.budget, r.seed, r.success, r.length, r.checks, r.rewires, r.first]),
-      ]);
     };
     const bitEdges = [
       { name: "A tới B", g: 5, c: 2, h: 8, key: 15, state: "Bị chặn bởi vật cản" },

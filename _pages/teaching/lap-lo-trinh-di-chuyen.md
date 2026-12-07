@@ -46,4 +46,4 @@ Học phần tham khảo cách tổ chức kiến thức trong [Introduction to 
 
 Đọc thêm theo mục tiêu: _Software Architecture_ và _Environment Representation_ cho Chương 1–2; _Mission Planning_ cho Chương 3; mô hình xe đạp và _Pure Pursuit_ cho Chương 4; dự đoán và _Behaviour Planning_ cho Chương 5. Video mở đầu của chuyên ngành giúp nhìn toàn cảnh, còn từng bài cụ thể giúp đối chiếu giả định và đầu ra của mỗi khối. Các hướng dẫn cài đặt cũ cần được kiểm tra theo môi trường hiện dùng; bài thực hành tích hợp của học phần tiếp tục dùng ROS 2.
 
-Các demo trên trang chạy trong trình duyệt để giúp ta học và kiểm từng mô hình. Nếu làm tiếp trên CARLA, hãy ghi phiên bản, bản đồ, thời tiết, cảm biến, bộ điều khiển và kịch bản thử. Kết quả ở trình duyệt, CARLA, đường thử và xe thật cần được báo cáo riêng để biết mỗi kết luận dựa trên bằng chứng nào.
+Các demo trên trang chạy trong trình duyệt để giúp ta học và kiểm từng mô hình. Nếu làm tiếp trên CARLA, hãy ghi phiên bản, bản đồ, thời tiết, cảm biến, bộ điều khiển và kịch bản thử. Kết quả ở trình duyệt, CARLA, đường thử và xe thật cần được báo cáo riêng để biết mỗi kết luận dựa trên dữ liệu nào.

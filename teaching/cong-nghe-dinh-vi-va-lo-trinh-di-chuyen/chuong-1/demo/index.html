@@ -147,10 +147,7 @@
     ><a href="/teaching/cong-nghe-dinh-vi-va-lo-trinh-di-chuyen/chuong-1/">Hướng dẫn Chương 1</a>
   </div>
   <h1>Chương 1 · Xe ô tô tự lái</h1>
-  <nav>
-    <button id="tabBike">1. Mô hình xe đạp</button><button id="tabStop">2. Độ trễ và quãng đường dừng</button
-    ><button id="export">Lưu kết quả JSON</button>
-  </nav>
+  <nav><button id="tabBike">1. Mô hình xe đạp</button><button id="tabStop">2. Độ trễ và quãng đường dừng</button></nav>
   <section id="bike">
     <h2>Một góc lái, hai cách tính</h2>
     <p>
@@ -242,7 +239,6 @@
     }
 
     const $ = (id) => document.getElementById(id);
-    let results = {};
     function base(c) {
       let x = c.getContext("2d");
       x.clearRect(0, 0, c.width, c.height);
@@ -255,7 +251,6 @@
       try {
         let p = Object.fromEntries(["v", "L", "delta", "T", "dt"].map((k) => [k, Number($(k).value)]));
         let r = bicycle(p);
-        results.bicycle = { parameters: p, ...r };
         $("bikeResult").textContent =
           "R = " +
           (r.radius === null ? "∞ (đi thẳng)" : r.radius.toFixed(4) + " m") +
@@ -323,7 +318,6 @@
       try {
         let p = { v: Number($("sv").value), tau: Number($("tau").value), a: Number($("a").value) },
           r = stop(p.v, p.tau, p.a);
-        results.stopping = { parameters: p, ...r };
         $("stopResult").textContent =
           "Trễ: " +
           r.delay.toFixed(2) +
@@ -369,15 +363,6 @@
     $("tabStop").onclick = () => {
       $("bike").classList.add("hidden");
       $("stopping").classList.remove("hidden");
-    };
-    $("export").onclick = () => {
-      let b = new Blob([JSON.stringify({ model: "Chapter1 educational model", ...results }, null, 2)], { type: "application/json" }),
-        u = URL.createObjectURL(b),
-        a = document.createElement("a");
-      a.href = u;
-      a.download = "ket-qua-demo-chuong-1.json";
-      a.click();
-      URL.revokeObjectURL(u);
     };
     drawBike();
     drawStop();
