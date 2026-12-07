@@ -160,7 +160,7 @@
             <option>1.5</option>
           </select></label
         >
-        <button type="submit">Chạy và so kết quả</button><button id="export" type="button">Lưu kết quả JSON</button>
+        <button type="submit">Chạy và so kết quả</button>
       </form>
       <p id="status" role="status" aria-live="polite"></p>
       <div class="metrics" id="metrics"></div>
@@ -410,15 +410,6 @@
       $("timeline").addEventListener("input", () => {
         frameIndex = Number($("timeline").value);
         draw();
-      });
-      $("export").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }),
-          url = URL.createObjectURL(blob),
-          a = document.createElement("a");
-        a.href = url;
-        a.download = "pure-pursuit-result.json";
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
       matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
       new ResizeObserver(draw).observe($("scene"));

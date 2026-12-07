@@ -239,8 +239,6 @@
         A: đoạn thẳng. B: ba đoạn, góc gãy. C: Bézier bậc ba với điểm điều khiển (2,6), (7,0), (13,0), (18,6). C chỉ nối vị trí; chưa áp điều kiện
         hướng đầu/cuối.
       </p>
-      <button id="data">Tải số liệu JSON</button><button id="record">Xuất video 12 giây</button>
-      <p class="small" id="recstatus"></p>
     </aside>
   </main>
   <footer class="small">
@@ -345,8 +343,7 @@
       colors = { A: "#d14a45", B: "#c48917", C: "#008e85" };
     let phase = 0,
       playing = false,
-      last = 0,
-      recording = false;
+      last = 0;
     function params() {
       return [Number($("#radius").value), Number($("#margin").value)];
     }
@@ -491,44 +488,6 @@
     $("#hardmargin").onclick = () => {
       $("#margin").value = 0.5;
       draw();
-    };
-    function download(blob, name) {
-      let a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }
-    $("#data").onclick = () =>
-      download(
-        new Blob([JSON.stringify({ model: MODEL, parameters: params(), results: all(...params()).map(({ points, ...a }) => a) }, null, 2)], {
-          type: "application/json",
-        }),
-        "ket-qua-demo.json"
-      );
-    $("#record").onclick = () => {
-      if (recording) return;
-      const stream = canvas.captureStream(30);
-      const mime = ["video/webm;codecs=vp9", "video/webm"].find((x) => MediaRecorder.isTypeSupported(x));
-      if (!mime) {
-        $("#recstatus").textContent = "Trình duyệt không hỗ trợ ghi WebM. Dùng video dự phòng.";
-        return;
-      }
-      const recorder = new MediaRecorder(stream, { mimeType: mime });
-      let chunks = [];
-      recorder.ondataavailable = (e) => chunks.push(e.data);
-      recorder.onstop = () => {
-        playing = false;
-        recording = false;
-        download(new Blob(chunks, { type: mime }), "demo-chuong-1.webm");
-        $("#recstatus").textContent = "Video đã sẵn sàng.";
-      };
-      phase = 0;
-      playing = true;
-      recording = true;
-      recorder.start();
-      $("#recstatus").textContent = "Đang ghi 12 giây…";
-      setTimeout(() => recorder.stop(), 12000);
     };
     draw();
   </script>
