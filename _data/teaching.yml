@@ -130,3 +130,10 @@ courses:
         url: /teaching/cong-nghe-dinh-vi-va-lo-trinh-di-chuyen/chuong-2/
         demo: /teaching/cong-nghe-dinh-vi-va-lo-trinh-di-chuyen/chuong-2/demo/
         mode: Trình duyệt
+      - number: 4
+        chapter: Phát hiện và tránh va chạm
+        title: Phanh, giao cắt và ngưỡng phát hiện
+        summary: Thay độ trễ, thời điểm người đi bộ xuất phát và ngưỡng phát hiện. Đối chiếu kết quả bằng ba mô phỏng và sáu video.
+        url: /teaching/cong-nghe-dinh-vi-va-lo-trinh-di-chuyen/chuong-4/
+        demo: /teaching/cong-nghe-dinh-vi-va-lo-trinh-di-chuyen/chuong-4/demo/
+        mode: Trình duyệt và video
