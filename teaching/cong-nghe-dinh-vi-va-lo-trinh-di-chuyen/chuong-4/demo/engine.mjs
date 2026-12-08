@@ -5,9 +5,7 @@ export function braking({ v = 10, gap = 16, tau = 0.2, a = 5, margin = 2 } = {})
   const tStop = tau + v / a;
   let contact = null;
   if (v > 0 && gap <= stop) {
-    contact = gap <= reactionDistance
-      ? gap / v
-      : tau + (v - Math.sqrt(Math.max(0, v * v - 2 * a * (gap - reactionDistance)))) / a;
+    contact = gap <= reactionDistance ? gap / v : tau + (v - Math.sqrt(Math.max(0, v * v - 2 * a * (gap - reactionDistance)))) / a;
   }
   const impact = contact === null ? null : state(contact, { v, tau, a }).speed;
   return { v, gap, tau, a, stop, required, tStop, contact, impact, clearance: gap - stop, meetsMargin: gap >= required };
