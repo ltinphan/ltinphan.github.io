@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Ba mô phỏng Chương 4 về phanh, giao cắt và ngưỡng phát hiện vật cản." />
+    <title>Phát hiện và tránh va chạm · Tin Robotics</title>
+    <link rel="stylesheet" href="./style.css?v=1" />
+  </head>
+  <body>
+    <header class="mast">
+      <nav class="wrap mast-inner" aria-label="Đường dẫn bài thực hành">
+        <a href="/teaching/">Tin Robotics / Teaching</a>
+        <a href="../">Hướng dẫn Chương 4</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <p class="eyebrow">Công nghệ định vị và lộ trình di chuyển · Chương 4</p>
+        <h1>Phát hiện và tránh va chạm</h1>
+        <p>Đổi từng tham số rồi đối chiếu quãng dừng, khoảng cách gần nhất và thời điểm bắt đầu phanh.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Nội dung Chương 4">
+        <button id="tab-brake" type="button" role="tab" aria-selected="true" aria-controls="brake">Phanh</button>
+        <button id="tab-cross" type="button" role="tab" aria-selected="false" aria-controls="cross" tabindex="-1">Giao cắt</button>
+        <button id="tab-score" type="button" role="tab" aria-selected="false" aria-controls="score" tabindex="-1">Ngưỡng phát hiện</button>
+        <button id="tab-videos" type="button" role="tab" aria-selected="false" aria-controls="videos" tabindex="-1">Video</button>
+      </div>
+      <section id="brake" class="panel" role="tabpanel" aria-labelledby="tab-brake">
+        <h2>Quãng dừng và độ trễ</h2>
+        <p>Xe chạy thẳng về phía vật cản đứng yên. Trong thời gian trễ, xe giữ nguyên vận tốc. Sau đó xe giảm tốc đều tới khi dừng hoặc chạm vật.</p>
+        <form id="brake-form" class="controls">
+          <label>Vận tốc (m/s)<input id="speed" name="speed" type="number" min="0" max="30" step="any" value="10" required /></label>
+          <label>Khoảng hở (m)<input id="gap" name="gap" type="number" min="0" max="80" step="any" value="16" required /></label>
+          <label>Độ trễ (s)<input id="latency" name="latency" type="number" min="0" max="2" step="any" value="0.2" required /></label>
+          <label>Mức giảm tốc (m/s²)<input id="deceleration" name="deceleration" type="number" min="0.5" max="10" step="any" value="5" required /></label>
+          <label>Dự phòng (m)<input id="margin" name="margin" type="number" min="0" max="10" step="any" value="2" required /></label>
+          <button type="submit" class="primary">Chạy mô phỏng</button>
+        </form>
+        <div id="brake-result" aria-live="polite"></div>
+        <svg class="diagram" viewBox="0 0 900 210" role="img" aria-label="Vị trí xe và vật cản theo thời gian">
+          <line x1="24" y1="125" x2="876" y2="125" class="guide" />
+          <g id="brake-obstacle"></g>
+          <g id="brake-car"></g>
+          <text id="brake-clock" x="24" y="193"></text>
+        </svg>
+        <details>
+          <summary>Công thức và cách đọc</summary>
+          <p><i>d</i><sub>stop</sub> = <i>v</i>τ + <i>v</i>²/(2<i>a</i>). Khoảng hở được đo từ đầu xe đến mặt gần của vật cản. Để đạt dự phòng, khoảng hở ban đầu phải đủ cho cả quãng dừng lẫn khoảng cần giữ.</p>
+          <p>Nếu quãng dừng tự do lớn hơn khoảng hở, mô phỏng dừng ở lần chạm đầu tiên. Giá trị khoảng hở sau khi phanh âm cho biết xe thiếu bao nhiêu mét để dừng.</p>
+        </details>
+      </section>
+      <section id="cross" class="panel" role="tabpanel" aria-labelledby="tab-cross" hidden>
+        <h2>Khoảng cách khi giao cắt</h2>
+        <p>Xe chạy 6 m/s với bán kính 1 m. Người đi bộ đi vuông góc ở 1.5 m/s với bán kính 0.5 m. Giữ nguyên hai đường đi và thay thời điểm người bắt đầu bước.</p>
+        <div class="controls">
+          <label>Người bắt đầu muộn (s)
+            <select id="cross-delay">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="1.5">1.5</option>
+            </select>
+          </label>
+          <label>Thời điểm hiển thị (s)<input id="cross-time" type="range" min="0" max="4" step="0.02" value="2" /></label>
+        </div>
+        <div id="cross-result"></div>
+        <svg id="cross-diagram" class="diagram" viewBox="0 0 900 300" role="img" aria-label="Vị trí hai đĩa tại thời điểm đã chọn"></svg>
+        <p class="muted">Hai vùng giao nhau khi khoảng cách giữa hai tâm không lớn hơn 1.5 m tại cùng một thời điểm. Kết quả tính trên cả 4 s. Thanh trượt chọn khung hình để quan sát.</p>
+      </section>
+      <section id="score" class="panel" role="tabpanel" aria-labelledby="tab-score" hidden>
+        <h2>Ngưỡng phát hiện và thời điểm phanh</h2>
+        <p>Dùng tập 20 cửa sổ có nhãn để tính precision và recall. Dùng chuỗi điểm số riêng dưới đây để tìm thời điểm đạt ngưỡng.</p>
+        <div class="controls">
+          <label>Ngưỡng điểm số
+            <select id="score-threshold">
+              <option value="0.3">0.3</option>
+              <option value="0.5" selected>0.5</option>
+              <option value="0.8">0.8</option>
+              <option value="0.95">0.95</option>
+            </select>
+          </label>
+        </div>
+        <div id="score-result" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table>
+            <caption>Chuỗi điểm số dùng để thử thời điểm phanh</caption>
+            <thead><tr><th scope="col">Thời gian (s)</th></tr></thead>
+            <tbody><tr><th scope="row">Điểm số</th></tr></tbody>
+          </table>
+        </div>
+        <p class="muted">Xe chạy 10 m/s, có khoảng hở 16 m, giảm tốc 5 m/s² và cần dự phòng 2 m. Thời điểm bắt đầu phanh bằng thời điểm điểm số đạt ngưỡng cộng thêm 0.2 s xử lý và chấp hành.</p>
+      </section>
+      <section id="videos" class="panel" role="tabpanel" aria-labelledby="tab-videos" hidden>
+        <h2>Video dùng khi thực hành</h2>
+        <div class="clips">
+          <figure><video controls playsinline preload="none" aria-label="Vùng che khuất" src="./videos/01_vung_che_khuat.mp4"></video><figcaption>Vùng che khuất</figcaption></figure>
+          <figure><video controls playsinline preload="none" aria-label="Dữ liệu đến muộn" src="./videos/02_du_lieu_den_muon.mp4"></video><figcaption>Dữ liệu đến muộn</figcaption></figure>
+          <figure><video controls playsinline preload="none" aria-label="Theo dõi khi giao cắt" src="./videos/03_theo_doi_giao_cat.mp4"></video><figcaption>Theo dõi khi giao cắt</figcaption></figure>
+          <figure><video controls playsinline preload="none" aria-label="Phanh sớm và phanh muộn" src="./videos/04_phanh_som_muon.mp4"></video><figcaption>Phanh sớm và phanh muộn</figcaption></figure>
+          <figure><video controls playsinline preload="none" aria-label="Ngưỡng và thời điểm phản ứng" src="./videos/05_nguong_va_phan_ung.mp4"></video><figcaption>Ngưỡng và thời điểm phản ứng</figcaption></figure>
+          <figure><video controls playsinline preload="none" aria-label="Các mốc trong một lần thất bại" src="./videos/06_chuoi_loi.mp4"></video><figcaption>Các mốc trong một lần thất bại</figcaption></figure>
+        </div>
+      </section>
+      <footer><a href="../../">Công nghệ định vị và lộ trình di chuyển</a> · Các phép thử dùng mô hình và dữ liệu tổng hợp.</footer>
+    </main>
+    <script type="module" src="./app.mjs?v=1"></script>
+  </body>
+</html>
