@@ -137,3 +137,11 @@ courses:
         url: /teaching/cong-nghe-dinh-vi-va-lo-trinh-di-chuyen/chuong-4/
         demo: /teaching/cong-nghe-dinh-vi-va-lo-trinh-di-chuyen/chuong-4/demo/
         mode: Trình duyệt và video
+      - number: 5
+        chapter: Tích hợp dữ liệu và môi trường
+        title: Tích hợp dữ liệu và môi trường
+        summary: Bốn phép thử về vận tốc theo tầm nhìn, chọn tuyến khi bản tin cũ, định vị khi bản đồ bị chệch và MAE theo
+          điều kiện thời tiết. Có sáu video minh họa.
+        url: /teaching/cong-nghe-dinh-vi-va-lo-trinh-di-chuyen/chuong-5/
+        demo: /teaching/cong-nghe-dinh-vi-va-lo-trinh-di-chuyen/chuong-5/demo/
+        mode: Trình duyệt và video

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Bốn phép thử tương tác và sáu video về tích hợp dữ liệu cho xe tự lái." />
+    <title>Tích hợp dữ liệu và môi trường · Tin Robotics</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%9B%EF%B8%8F%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <nav class="wrap mast-inner" aria-label="Đường dẫn bài thực hành">
+        <a href="/teaching/">Tin Robotics / Teaching</a>
+        <a href="../">Hướng dẫn Chương 5</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <p class="eyebrow">Công nghệ định vị và lộ trình di chuyển · Chương 5</p>
+        <h1>Tích hợp dữ liệu và môi trường</h1>
+        <p>Đổi một tham số mỗi lần và xem dữ liệu đầu vào ảnh hưởng ra sao đến phanh, chọn tuyến, định vị và đánh giá mô hình.</p>
+      </div>
+      <noscript><p>Cần bật JavaScript để chạy bốn phép thử.</p></noscript>
+      <div class="tabs" role="tablist" aria-label="Demo và video Chương 5">
+        <button type="button" role="tab" id="tab-weather" aria-controls="weather" aria-selected="true">Vận tốc</button>
+        <button type="button" role="tab" id="tab-routing" aria-controls="routing" aria-selected="false" tabindex="-1">Chọn tuyến</button>
+        <button type="button" role="tab" id="tab-fusion" aria-controls="fusion" aria-selected="false" tabindex="-1">Định vị</button>
+        <button type="button" role="tab" id="tab-mixture" aria-controls="mixture" aria-selected="false" tabindex="-1">Đánh giá</button>
+        <button type="button" role="tab" id="tab-videos" aria-controls="videos" aria-selected="false" tabindex="-1">6 video</button>
+      </div>
+
+      <section id="weather" class="panel" role="tabpanel" aria-labelledby="tab-weather" tabindex="0">
+        <h2>Vận tốc theo tầm nhìn và khả năng phanh</h2>
+        <p>
+          Xe chạy thẳng về phía vật cản đứng yên. Xe giữ nguyên vận tốc trong 0.5 s đầu, sau đó giảm tốc đều. Vận tốc tối đa là 15 m/s và xe cần giữ 5
+          m dự phòng.
+        </p>
+        <div class="controls">
+          <div>
+            <label for="distance">Tầm nhìn (m) <output id="distance-value" for="distance">25</output></label>
+            <input id="distance" type="range" min="10" max="60" step="1" value="25" />
+          </div>
+          <div>
+            <label for="deceleration">Mức giảm tốc (m/s²) <output id="deceleration-value" for="deceleration">3</output></label>
+            <input id="deceleration" type="range" min="1" max="6" step="0.5" value="3" />
+          </div>
+        </div>
+        <label class="switch"><input id="use-environment" type="checkbox" checked /> Dùng tầm nhìn và mức giảm tốc ở trên để chọn vận tốc</label>
+        <p class="muted">
+          Khi bỏ chọn, bộ lập kế hoạch dùng tầm nhìn 60 m và mức giảm tốc 6 m/s². Quãng dừng vẫn được tính theo điều kiện đang đặt trên hai thanh
+          trượt.
+        </p>
+        <div class="results">
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption class="legend">
+              <span><i class="swatch gold"></i>Trong lúc trễ</span>
+              <span><i class="swatch blue"></i>Khi phanh</span>
+              <span><i class="swatch red"></i>Giới hạn tầm nhìn</span>
+              <span><i class="swatch grey dashed"></i>Dự phòng</span>
+            </figcaption>
+          </figure>
+          <table aria-label="Kết quả tính quãng dừng">
+            <tbody>
+              <tr>
+                <th scope="row">Vận tốc đã chọn</th>
+                <td data-result="speed"></td>
+              </tr>
+              <tr>
+                <th scope="row">Quãng đường dừng</th>
+                <td data-result="stop"></td>
+              </tr>
+              <tr>
+                <th scope="row">Quãng dừng cộng dự phòng</th>
+                <td data-result="required"></td>
+              </tr>
+              <tr>
+                <th scope="row">Khoảng còn lại so với tầm nhìn</th>
+                <td data-result="remaining"></td>
+              </tr>
+              <tr>
+                <th scope="row">Đủ 5 m dự phòng</th>
+                <td data-result="status"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Công thức quãng dừng</summary>
+          <p>
+            <math>
+              <semantics>
+                <mrow>
+                  <msub><mi>d</mi><mtext>dừng</mtext></msub>
+                  <mo>=</mo>
+                  <mi>v</mi><mi>τ</mi>
+                  <mo>+</mo>
+                  <mfrac
+                    ><msup><mi>v</mi><mn>2</mn></msup
+                    ><mrow><mn>2</mn><mi>a</mi></mrow></mfrac
+                  >
+                </mrow>
+                <annotation encoding="application/x-tex">d_{\text{dừng}} = v\tau + \frac{v^2}{2a}</annotation>
+              </semantics>
+            </math>
+          </p>
+          <p>
+            Quãng dừng gồm đoạn xe chạy trong thời gian trễ và đoạn phanh. Bộ lập kế hoạch chọn vận tốc sao cho quãng dừng cộng 5 m nằm trong tầm
+            nhìn, đồng thời giới hạn ở 15 m/s.
+          </p>
+        </details>
+      </section>
+
+      <section id="routing" class="panel" role="tabpanel" aria-labelledby="tab-routing" tabindex="0" hidden>
+        <h2>Chọn tuyến khi bản tin giao thông đã cũ</h2>
+        <p>Tuyến A dài 1000 m, tuyến B dài 1500 m. Cả hai chạy ở 10 m/s. Thời gian chờ dùng để đối chiếu là 100 s tại A và 10 s tại B.</p>
+        <div class="controls">
+          <label for="traffic"
+            >Bản tin giao thông
+            <select id="traffic">
+              <option value="stale">Cũ · tuyến A chờ 20 s</option>
+              <option value="fresh">Mới · tuyến A chờ 100 s</option>
+            </select>
+          </label>
+          <div>
+            <label for="age">Tuổi bản tin (s) <output id="age-value" for="age">60</output></label>
+            <input id="age" type="range" min="0" max="120" value="60" />
+          </div>
+        </div>
+        <label class="switch"><input id="check-ttl" type="checkbox" /> Kiểm tra thời hạn bản tin (TTL = 30 s)</label>
+        <p class="muted">
+          Khi tuổi bản tin vượt 30 s, chế độ dự phòng tính thời gian chờ là 120 s tại A và 30 s tại B. Nếu hai tuyến bằng thời gian dự báo, hệ thống
+          chọn A.
+        </p>
+        <div class="results">
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption class="legend">
+              <span><i class="swatch blue"></i>Dự báo</span>
+              <span><i class="swatch red"></i>Đối chiếu</span>
+            </figcaption>
+          </figure>
+          <table aria-label="Kết quả chọn tuyến">
+            <tbody>
+              <tr>
+                <th scope="row">Cách dùng bản tin</th>
+                <td data-result="mode"></td>
+              </tr>
+              <tr>
+                <th scope="row">Tuyến được chọn</th>
+                <td data-result="route"></td>
+              </tr>
+              <tr>
+                <th scope="row">Dự báo tuyến A</th>
+                <td data-result="prediction-a"></td>
+              </tr>
+              <tr>
+                <th scope="row">Dự báo tuyến B</th>
+                <td data-result="prediction-b"></td>
+              </tr>
+              <tr>
+                <th scope="row">Thời gian đối chiếu của tuyến đã chọn</th>
+                <td data-result="realized"></td>
+              </tr>
+              <tr>
+                <th scope="row">Chậm hơn tuyến tốt nhất</th>
+                <td data-result="regret"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="fusion" class="panel" role="tabpanel" aria-labelledby="tab-fusion" tabindex="0" hidden>
+        <h2>Hợp nhất định vị khi bản đồ bị chệch</h2>
+        <p>
+          Vị trí tham chiếu là 0 m. Phép đo GNSS là 1.2 m, với độ lệch chuẩn 2 m. Phép đo từ bản đồ lệch một đoạn bằng giá trị trên thanh trượt. Bộ
+          hợp nhất gán cho nguồn bản đồ độ lệch chuẩn 0.5 m.
+        </p>
+        <div class="controls">
+          <div>
+            <label for="bias">Độ chệch của bản đồ (m) <output id="bias-value" for="bias">3</output></label>
+            <input id="bias" type="range" min="-3" max="3" step="0.1" value="3" />
+          </div>
+        </div>
+        <div class="results">
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Vị trí của mỗi phép đo và kết quả hợp nhất trên cùng một trục.</figcaption>
+          </figure>
+          <table aria-label="Kết quả hợp nhất định vị">
+            <tbody>
+              <tr>
+                <th scope="row">Ước lượng hợp nhất</th>
+                <td data-result="estimate"></td>
+              </tr>
+              <tr>
+                <th scope="row">Sai số tuyệt đối</th>
+                <td data-result="error"></td>
+              </tr>
+              <tr>
+                <th scope="row">Trọng số của bản đồ</th>
+                <td data-result="weight"></td>
+              </tr>
+              <tr>
+                <th scope="row">Độ lệch chuẩn của ước lượng</th>
+                <td data-result="sigma"></td>
+              </tr>
+              <tr>
+                <th scope="row">Chênh lệch chuẩn hóa (residual)</th>
+                <td data-result="residual"></td>
+              </tr>
+              <tr>
+                <th scope="row">Kiểm tra với ngưỡng 3</th>
+                <td data-result="gate"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="reading-note">
+          Thử đổi độ chệch từ 0 m lên 3 m. Công thức trọng số giả sử hai phép đo độc lập và không chệch, nên độ lệch chuẩn báo cáo vẫn giữ nguyên khi
+          bản đồ bị chệch.
+        </p>
+      </section>
+
+      <section id="mixture" class="panel" role="tabpanel" aria-labelledby="tab-mixture" tabindex="0" hidden>
+        <h2>Tỷ lệ mẫu mưa và kết quả đánh giá</h2>
+        <p>
+          MAE (sai số tuyệt đối trung bình) của từng mô hình khi trời quang và khi trời mưa được giữ cố định. Chỉ tỷ lệ mẫu mưa trong tập đánh giá
+          thay đổi.
+        </p>
+        <div class="controls">
+          <div>
+            <label for="rain">Tỷ lệ mẫu mưa <output id="rain-value" for="rain">10%</output></label>
+            <input id="rain" type="range" min="0" max="100" value="10" />
+          </div>
+        </div>
+        <div class="results">
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption class="legend">
+              <span><i class="swatch blue"></i>Mô hình cơ sở</span>
+              <span><i class="swatch red dashed"></i>Mô hình mới</span>
+            </figcaption>
+          </figure>
+          <table class="comparison" aria-label="So sánh sai số tuyệt đối trung bình">
+            <thead>
+              <tr>
+                <th scope="col">Chỉ số</th>
+                <th scope="col">Cơ sở</th>
+                <th scope="col">Mới</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">MAE chung</th>
+                <td data-result="baseline"></td>
+                <td data-result="new-model"></td>
+              </tr>
+              <tr>
+                <th scope="row">MAE trời quang</th>
+                <td>0.5 m</td>
+                <td>0.4 m</td>
+              </tr>
+              <tr>
+                <th scope="row">MAE trời mưa</th>
+                <td>3 m</td>
+                <td>3.2 m</td>
+              </tr>
+              <tr>
+                <th scope="row">MAE nhóm có sai số cao nhất</th>
+                <td data-result="worst-baseline"></td>
+                <td data-result="worst-new"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="reading-note">Đối chiếu kết quả ở 10% và 50% mẫu mưa. Hai đường gặp nhau khi mẫu mưa chiếm đúng một phần ba tập đánh giá.</p>
+      </section>
+
+      <section id="videos" class="panel" role="tabpanel" aria-labelledby="tab-videos" tabindex="0" hidden>
+        <h2>Video minh họa Chương 5</h2>
+        <div class="clips">
+          <figure>
+            <video
+              controls
+              playsinline
+              preload="none"
+              aria-label="Tầm nhìn và khả năng phanh thay đổi"
+              src="./videos/01-dieu-kien-moi-truong.mp4"
+              poster="./videos/01-dieu-kien-moi-truong.jpg"
+            ></video>
+            <figcaption>Tầm nhìn và khả năng phanh thay đổi</figcaption>
+          </figure>
+          <figure>
+            <video
+              controls
+              playsinline
+              preload="none"
+              aria-label="Bản tin đến sai thứ tự"
+              src="./videos/02-thoi-diem-va-do-tre.mp4"
+              poster="./videos/02-thoi-diem-va-do-tre.jpg"
+            ></video>
+            <figcaption>Bản tin đến sai thứ tự</figcaption>
+          </figure>
+          <figure>
+            <video
+              controls
+              playsinline
+              preload="none"
+              aria-label="Bản đồ bị chệch"
+              src="./videos/03-do-chech-ban-do.mp4"
+              poster="./videos/03-do-chech-ban-do.jpg"
+            ></video>
+            <figcaption>Bản đồ bị chệch</figcaption>
+          </figure>
+          <figure>
+            <video
+              controls
+              playsinline
+              preload="none"
+              aria-label="Rò rỉ dữ liệu giữa các tập"
+              src="./videos/04-chia-theo-hanh-trinh.mp4"
+              poster="./videos/04-chia-theo-hanh-trinh.jpg"
+            ></video>
+            <figcaption>Rò rỉ dữ liệu giữa các tập</figcaption>
+          </figure>
+          <figure>
+            <video
+              controls
+              playsinline
+              preload="none"
+              aria-label="Chọn tuyến khi bản tin cũ"
+              src="./videos/05-traffic-cu-va-tuyen.mp4"
+              poster="./videos/05-traffic-cu-va-tuyen.jpg"
+            ></video>
+            <figcaption>Chọn tuyến khi bản tin cũ</figcaption>
+          </figure>
+          <figure>
+            <video
+              controls
+              playsinline
+              preload="none"
+              aria-label="Tỷ lệ mưa và thứ tự mô hình"
+              src="./videos/06-ti-le-mien-danh-gia.mp4"
+              poster="./videos/06-ti-le-mien-danh-gia.jpg"
+            ></video>
+            <figcaption>Tỷ lệ mưa và thứ tự mô hình</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <footer><a href="../../">Công nghệ định vị và lộ trình di chuyển</a> · Các phép thử dùng mô hình và dữ liệu tổng hợp.</footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
