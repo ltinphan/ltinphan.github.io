@@ -3,7 +3,7 @@ import { braking, crossing, eventSamples, state, threshold } from "./engine.mjs?
 const byId = (id) => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const fmt = new Intl.NumberFormat("en", { maximumFractionDigits: 3, useGrouping: false });
-const number = (value) => value === null ? "Không xác định" : fmt.format(value);
+const number = (value) => (value === null ? "Không xác định" : fmt.format(value));
 const unit = (value, label) => number(value) + " " + label;
 
 let animation;
@@ -96,13 +96,18 @@ function updateBrake() {
   let message = "Xe dừng trước vật cản và đạt dự phòng.";
   if (contact) message = "Mô phỏng dừng tại lần chạm đầu tiên.";
   else if (!plan.meetsMargin) message = "Xe dừng trước vật cản nhưng chưa đủ dự phòng.";
-  result("brake-result", [
-    ["Quãng dừng tự do", unit(plan.stop, "m")],
-    ["Cần có cả dự phòng", unit(plan.required, "m")],
-    ["Khoảng hở sau khi phanh", unit(plan.clearance, "m")],
-    ["Thời điểm chạm", contact ? unit(plan.contact, "s") : "Không chạm"],
-    ["Vận tốc khi chạm", contact ? unit(plan.impact, "m/s") : "Không chạm"],
-  ], message, contact || !plan.meetsMargin);
+  result(
+    "brake-result",
+    [
+      ["Quãng dừng tự do", unit(plan.stop, "m")],
+      ["Cần có cả dự phòng", unit(plan.required, "m")],
+      ["Khoảng hở sau khi phanh", unit(plan.clearance, "m")],
+      ["Thời điểm chạm", contact ? unit(plan.contact, "s") : "Không chạm"],
+      ["Vận tốc khi chạm", contact ? unit(plan.impact, "m/s") : "Không chạm"],
+    ],
+    message,
+    contact || !plan.meetsMargin
+  );
   drawBrake(0, plan);
   return plan;
 }
@@ -160,14 +165,19 @@ function updateScore() {
     else if (brake.meetsMargin) message = "Xe dừng trước vật cản và đạt dự phòng 2 m.";
     else message = "Xe dừng trước vật cản nhưng chưa đủ dự phòng 2 m.";
   }
-  result("score-result", [
-    ["TP / FP / FN / TN", [score.tp, score.fp, score.fn, score.tn].join(" / ")],
-    ["Precision", number(score.precision)],
-    ["Recall", number(score.recall)],
-    ["Đạt ngưỡng", score.event === null ? "Chưa đạt" : unit(score.event, "s")],
-    ["Bắt đầu phanh", brake ? unit(brake.tau, "s") : "Chưa phanh"],
-    ["Quãng dừng tự do", brake ? unit(brake.stop, "m") : "Chưa phanh"],
-  ], message, !brake?.meetsMargin);
+  result(
+    "score-result",
+    [
+      ["TP / FP / FN / TN", [score.tp, score.fp, score.fn, score.tn].join(" / ")],
+      ["Precision", number(score.precision)],
+      ["Recall", number(score.recall)],
+      ["Đạt ngưỡng", score.event === null ? "Chưa đạt" : unit(score.event, "s")],
+      ["Bắt đầu phanh", brake ? unit(brake.tau, "s") : "Chưa phanh"],
+      ["Quãng dừng tự do", brake ? unit(brake.stop, "m") : "Chưa phanh"],
+    ],
+    message,
+    !brake?.meetsMargin
+  );
 }
 
 const rows = document.querySelectorAll("#score table tr");
